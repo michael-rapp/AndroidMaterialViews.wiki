@@ -1,0 +1,27 @@
+The view `Chip` implements a chip, which acts like a tag and contains a text, as well as an optional icon and close button. For further information about this view type, refer to [this](http://www.google.com/design/spec/components/chips.html) chapter of the Material Design guidelines. When showing a close button, the method `addCloseListener(CloseListener):void` can be used to register a listener, which should be notified, when the chip is closed. In the following sections the possibilities, which are provided to adapt the appearance of the chip, will be discussed.
+
+# Changing the appearance programmatically
+
+The following table shows the methods, which are provided by the class `Chip` in order to retrieve or set the view's attributes:
+
+| Getter and setter methods                                                                       | Description                                                                                                                | Default value                      | Restrictions                                                                                                |
+|-------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| `getText():CharSequence` `setText(CharSequence):void` `setText(int):void`                             | Allows to retrieve or set the text of the chip                                                                             | `null`                               | When specified via a resource ID, the resource id must correspond to a valid string resource                |
+| `getTextColor():int` `setTextColor(int):void` `setTextColorResource(int):void`                        | Allows to retrieve or set the text color of the chip's text                                                                | `@color/chip_text_color_light`       | When specifying the text color via a resource ID, the resource ID must correspond to a valid color resource |
+| `getColor():int` `setColor(int):void` `setColorResource(int):void`                                    | Allows to retrieve or set the color of the chip                                                                            | `@color/chip_color_light`            | When specifying the color via a resource Id, the resource ID must correspond to a valid color resource       |
+| `getIcon():Drawable` `setIcon(Drawable):void` `setIcon(Bitmap):void`                                  | Allows to retrieve or set the icon of the chip                                                                             | `null`                               | none                                                                                                        |
+| `isClosable():boolean` `setClosable(boolean):void`                                                  | Allows to retrieve or set, whether the chip should be closable, or not. When the chip is closable, a close button is shown | `false`                              | none                                                                                                        |
+| `getCloseButtonIcon():Drawable` `setCloseButtonIcon(Drawable):void` `setCloseButtonIcon(Bitmap):void` | Allows to retrieve or set the icon of the button, which allows to close the chip                                           | `R.drawable.chip_close_button_light` | The icon may not be null                                                                                    |
+
+# Changing the appearance via XML
+
+The table below shows the XML attributes, which correspond to the getter and setter methods shown in the previous section. They can be used in order to adapt the appearance of a `Chip` when definining it in a XML resource.
+
+| XML attribute          | Description                                                              | Format   | Default value                      |
+|------------------------|--------------------------------------------------------------------------|----------|------------------------------------|
+| `android:text`           | Allows to specify the text of the chip                                   | string   | `null`                               |
+| `android:icon`           | Allows to specify the icon of the chip                                   | drawable | `null`                               |
+| `android:textColor`      | Allows to specify the text color of the chip                             | color    | `@color/chip_text_color_light`       |
+| `android:color`          | Allows to specify the color of the chip                                  | color    | `@color/chip_color_light`            |
+| `custom:closable`        | Allows to specify whether the chip should be closable, or not            | boolean  | `false`                              |
+| `custom:closeButtonIcon` | Allows to specify the icon of the button, which allows to close the chip | drawable | `R.drawable.chip_close_button_light` |
